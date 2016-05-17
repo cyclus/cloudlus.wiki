@@ -5,6 +5,7 @@ environment, running jobs, and performing optimization are provided:
 
 * [[Setting up and using remote execution|RemoteExecutionExample]]
 * [[A simple optimization example|Simple-Optimization-Example]]
+* [[A disruption hedging optimization|Disruption-Example]]
 * [[Using optimization with remote execution|RemoteOptimizationExample]]
 
 Remote Execution Documentation
