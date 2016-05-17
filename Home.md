@@ -33,14 +33,10 @@ The pages listed below detail how to specify/setup an optimization scenario,
 do optimization runs, understand results and modify/customize the optimization
 tooling.
 
-* [[ScenarioSpecification|]]
-    - Cyclus input file
-    - Scenario configuration file
-* Running optimization
-    - Locally
-    - Remotely
-* [[AnalyzingResults]] (cycobj)
-* Adding custom objectives
-* Adding custom optimization modes
-* Hacking custom variables
+* [[Scenario specification|Scenario-Specification|]]
+* [[Running optimizations|Running-Optimizations]]
+* [[Analyzing results|Analyzing-Results]]
+* [[Adding custom objectives|Custom-Objectives]]
+* [[Adding custom optimization modes|Custom-Optimization-Modes]]
+* [[Hacking custom variables|Hacking-Custom-Variables]]
 
