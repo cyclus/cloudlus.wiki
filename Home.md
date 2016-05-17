@@ -3,9 +3,9 @@ Welcome to the cloudlus wiki!
 A few quickstart guides for setting up the cloudlus remote execution
 environment, running jobs, and performing optimization are provided:
 
-* [[RemoteExecutionExample]]
-* [[SimpleOptimizationExample]]
-* [[RemoteOptimizationExample]]
+* [[Setting up and using remote execution|RemoteExecutionExample]]
+* [[A simple optimization example|Simple-Optimization-Example]]
+* [[Using optimization with remote execution|RemoteOptimizationExample]]
 
 Remote Execution Documentation
 -------------------------------
@@ -33,13 +33,13 @@ The pages listed below detail how to specify/setup an optimization scenario,
 do optimization runs, understand results and modify/customize the optimization
 tooling.
 
-* Scenario specification
+* [[ScenarioSpecification|]]
     - Cyclus input file
     - Scenario configuration file
 * Running optimization
     - Locally
     - Remotely
-* Analyzing Results (cycobj)
+* [[AnalyzingResults]] (cycobj)
 * Adding custom objectives
 * Adding custom optimization modes
 * Hacking custom variables
