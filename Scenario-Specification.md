@@ -260,14 +260,98 @@ Scenario Configuration File
 Objective Functions
 --------------------
 
+If the scenario objective ObjFunc is left blank, the default objective is
+used.  Available objective functions are:
+
+* **slowvfast**:
+
+  This objective function computes the ratio of total energy produced over the
+  entire simulation by all thermal reactors divided by total energy produced
+  over the entire simulation by all reactors (including thermal reactors) -
+  i.e.:
+  
+     (thermal reactor energy) / (total energy)
+  
+  'slow_reactor' and 'fast_reactor' must be the names of the thermal and fast
+  reactor prototypes respectively (i.e. in the Cyclus input and scenario
+  configuration files).  It is assumed that there are no other reactor
+  prototypes deployed in the simulation.  This objective uses values from the
+  TimeSeriesPower table, and so the reactor archetype(s) used must record into
+  that table (e.g. the ``:cycamore:Reactor``).
+
+* **slowvfast-penalty**:
+
+  This objective function is the same as "slowvfast" except it has an extra
+  penalty factor added for unfueled reactors (i.e. sub-optimal capacity
+  factors).  Its equation is:
+
+     (thermal reactor energy) / (total energy)
+         * (total installed MWe years) / (tot energy produced)
+
+  The same prototype nameing and archetype constraints from the "slowvfast"
+  objective apply here.
+
+
+* **slowvfast-penalty2**:
+
+  This objective function is the same as "slowvfast-penalty" except the
+  unfueled reactor penalty is squared:
+
+     (thermal reactor energy) / (total energy)
+         * [(total installed MWe years) / (tot energy produced)]^2
+
+  The same prototype nameing and archetype constraints from the "slowvfast"
+  objective apply here.
+
+* **slowvfast-fueled**:   ObjSlowVsFastPowerFueled,
+
+  This objective function is similar to the other "slowvfast..." objectives:
+
+      [(thermal reactor energy) + (total reactor capacity)] / (total energy)
+
+  The same prototype nameing and archetype constraints from the "slowvfast"
+  objective apply here.  This objective has the additional constraint in that
+  it assumes 'slow_reactor' and 'fast_reactor' are the *only* two
+  power-producing prototypes in the scenario.
+
+* **ans2014**:            ObjANS2014,
+
+  This objective function is:
+
+  [[ans-obj.png]]
+
+  Where the sub-components are defined as:
+
+  [[ans-obj-sub.png]]
+
+  The NuclideCost and Discount configuration parameters are required.  Also
+  the prototypes listed in the Facs configuration parameter must have
+  additional fields defined (i.e. in addition to Proto, BuildAfter, Cap,
+  etc.):
+
+  ```c++
+  ...
+  {
+      ...
+      // OpCost represents the per time step operating cost for the facility
+      "OpCost": <float>,
+      // CapitalCost represents the over-night cost for building the facility
+      "CapitalCost": <float>,
+      // WasteDiscount represents the fractional discount from the waste cost
+      // for this facility.
+      "WasteDiscount": <float>
+  },
+  ...
+  ```
+
 You can write/add your own custom objective functions too.  This process is
-described [[here|Custom-Objectives]]
+described [[here|Custom-Objectives]].
 
 Modes
 --------------------
 
 You can write/add your own custom objective/optimization modes too.  This
-process is described [[here|Custom-Optimization-Modes]]
+process is described [[here|Custom-Optimization-Modes]].
 
 Splicing
 --------------------
