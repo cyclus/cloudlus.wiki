@@ -247,13 +247,17 @@ Scenario Configuration File
     // Discount (default: 0) represents the nominal annual discount rate
     // (including inflation) for the simulation.  This is just information
     // that can optionally be used by some objective functions.
-	"Discount": <float64>,
+	"Discount": <float>,
 
     // NuclideCost (default: {}) represents the waste cost per kg material per
     // time step for each nuclide in the entire simulation (repository's
     // exempt).  This is just information that can optionally be used by some
     // objective functions.
-	"NuclideCost": map[string]float64
+	"NuclideCost": {
+        // nuclide-cost key-value pairs
+        "<string>": <float>,
+        ...
+    }
 }
 ```
 
@@ -263,7 +267,7 @@ Objective Functions
 If the scenario objective ObjFunc is left blank, the default objective is
 used.  Available objective functions are:
 
-* **slowvfast**:
+* **slowvfast**: (the default)
 
   This objective function computes the ratio of total energy produced over the
   entire simulation by all thermal reactors divided by total energy produced
@@ -349,6 +353,122 @@ described [[here|Custom-Objectives]].
 
 Modes
 --------------------
+
+The optimization mode (i.e. ObjMode) represents an abstraction layer above
+calculating the actual objective function itself.  Modes are primarily a
+mechanism for enabling objectives to be calculated from results of more than
+just a single simulation.  For example, a mode might take a scenario, run two
+slightly different simulations based on scenario details and use both along
+with the objective function to calculate the objective.
+
+Several of the build-in modes use the disruption specification defined here in
+their CustomConfig field.
+
+```c++
+
+  {
+      // Time is the time step on which the disruption occurs (i.e. facility
+      // shutdown, facility construction, or objective change).
+      "Time": <int>,
+
+      // KillProto (default: <none>) is the prototype for which all
+      // facilities will be shut down on the given disruption time.
+      "KillProto": <string>,
+
+      // BuildProto (default: <none>) is the prototype for which to build
+      // a single new instance at the given disruption time.
+      "BuildProto": <string>,
+
+      // SwitchObjFunc (default: <no objective switch>) specifies a
+      // disruption where the objective function changes to the objective
+      // named here (from those described in the Objective Functions
+      // section).  This can be used together with the KillProto and
+      // BuildProto components of the disruption, but has not been tested
+      // together with them.
+      "SwitchObjFunc": <string>,
+
+      // Prob (default: 0) holds the probability that the disruption will
+      // happen at a particular time.  This is ignored in disrup-single
+      // mode.  Note that the integral of linear interpolation between
+      // probabilities over the entire simulation duration must be less
+      // than or equal to 1; it must be equal to the probability that the
+      // disruption happens over the entire
+      // simulation.  So for four samples and a 2400 time step simulation,
+      // each disruption should NOT have a 0.25 probability - they should
+      // have 1/2400 probability.
+      "Prob": <float>,
+
+      // Sample is true if this disruption time should be sampled for
+      // generation of the Obj vs Disrup approximation.  KnownBests should
+      // generally be placed on Sample=true disruption points only.
+      "Sample": <bool>,
+
+      // KnownBest holds the objective value for the best known deployment
+      // schedule for the scenario for with a priori knowledge of this
+      // particular disruption always occuring.  This is only used in
+      // disrup-multi-lin mode.  Linear interpolation is performed between
+      // the KnownBests of disruption points with Sample=true.
+      "KnownBest": <float>
+  }
+```
+
+This specification will be referred to as ``<disruption-spec>``.
+
+If the ObjMode is left blank, the default optimization mode is used.
+Optimization modes available for selection are:
+
+* **single**: (the default) Used for calculating a single-simulation, simple
+  objective function for a scenario.
+
+* **disrup-single**: Used to compute a single-simulation objective function
+  for the scenario but also inserting a disruption at the specified time.
+  The disruption must be specified using the scenario's CustomConfig field:
+
+  ```c++
+  ...
+  "CustomConfig": <disruption-spec>,
+  ...
+  ```
+
+  The disruption Prob field is ignored.
+
+* **disrup-single-lin**: Is the same as ``disrup-single`` except objective is
+  computed by using a linear combination of the normal calculated objective
+  with the disruption-time-specific optimized objective value set via the
+  <disruption-spec>'s KnownBest field.  Weights are proportional to the
+  fraction the simulation that was pre/post disruption.  This uses the same
+  CustomConfig as the ``disrup-single`` mode.
+
+* **disrup-multi**: Used to compute a multi-simulation weighted average
+  objective function for the scenario with a disruption (i.e. runs several
+  single mode sub-scenario objective calculations.  The sub-scenario
+  simulations differ in their disruption time only. The scenario's
+  CustomConfig field must be set like this:
+  
+  ```c++
+  ...
+  "CustomConfig": [
+      <disruption-spec>,
+      <disruption-spec>,
+      ...
+  ],
+  ...
+  ```
+
+  with one entry for each disruption time. Remember that integration over
+  linear interpolation between the probabilities must sum up to 1.0.  You can
+  have fine-grained control over the disruption probability distribution by
+  having many disruption entries but only marking ``Sample=true`` for the ones
+  you want to sample via running simulations during optimization
+
+* **disrup-multi-lin**: Is the same as ``disrup-multi`` except sub objectives
+  are computed by using a linear combination of the normal calculated sub
+  objective with the disruption-time-specific optimized objective value.
+  Weights are proportional to the fraction the simulation that was pre/post
+  disruption.  This uses the same CustomConfig as the ``disrup-multi`` mode,
+  except KnownBest values must be set for each disruption that has
+  ``Sample=true``.
+
 
 You can write/add your own custom objective/optimization modes too.  This
 process is described [[here|Custom-Optimization-Modes]].
