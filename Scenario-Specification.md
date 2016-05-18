@@ -476,6 +476,18 @@ process is described [[here|Custom-Optimization-Modes]].
 Splicing
 --------------------
 
-bla
+Splicing is useful if you want to *fix* a leading portion of the deployment
+schedule and only let the optimizer explore the tail portion of possible
+deployments.  Note that splicing is specified in terms of optimizer variables,
+not in terms of the actual deployments themselves.  Deployments *after*
+SpliceTime specified in SpliceVars are ignored.  Deployments *before*
+SpliceTime chosen by the optimizer are ignored.
 
+The primary (historical) usage of splicing has been to evaluate deployment
+schedules as hedging strategies.  Place the variable values corresponding to a
+particular candidate hedging strategy into SpliceVars. Then several
+``single-disrup`` mode optimization runs can be done with varying
+SpliceTime's.  The end result is a set of best achievable objective values for
+different disruption times using the initial hedging strategy pre-disruption
+and diverging from it with optimal deployments post-disruption.
 
