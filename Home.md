@@ -1,7 +1,7 @@
 Welcome to the cloudlus wiki!
 
-A few quickstart guides for setting up the cloudlus remote execution
-environment, running jobs, and performing optimization are provided:
+Here are a few quickstart guides for setting up the cloudlus remote execution
+environment, running jobs, and performing optimization:
 
 * [[Setting up and using remote execution|RemoteExecutionExample]]
 * [[A simple optimization example|Simple-Optimization-Example]]
