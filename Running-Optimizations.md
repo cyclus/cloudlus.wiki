@@ -72,13 +72,13 @@ Cyclus simulations) for the ``pswarmdriver`` optimization tool.  In order for
 this to work, there are a few requirements for the worker nodes:
 
 * The ``cycobj`` binary must be either in the worker's ``$PATH`` or in the
-  worker processes working directory - preferrably the latter.  ``cycobj`` is
-  one of the binaries included in the cloudlus repository.  Or it can be
-  installed on its own via ``go get github.com/rwcarlsen/cloudlus/cmd/cycobj``
+  worker processes working directory.  ``cycobj`` is one of the binaries
+  included in the cloudlus repository.  Or it can be installed on its own via
+  ``go get github.com/rwcarlsen/cloudlus/cmd/cycobj``
 
 * The ``cyclus`` binary (or equivalent script that runs ``cyclus``) must be
   either in the worker's ``$PATH`` or in the worker processes working
-  directory - preferrably the latter.  This Cyclus must have all archetypes
+  directory.  This Cyclus must have all archetypes
   installed/findable that will be used in the optimization simulations.
 
 Assuming a cloudlus remote execution server and workers have been
