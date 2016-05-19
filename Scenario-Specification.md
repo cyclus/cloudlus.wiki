@@ -118,6 +118,20 @@ file(s):
 Scenario Configuration File
 ============================
 
+This file is a JSON format human readable text file.  All fields and their
+usage are defined in below.  A few sub-sections discussing details about
+objective functions, optimization modes, and splicing are also provided.  This
+file can be named anything although some commands have a (changeable) default
+assuming it is named ``scenario.json``.  A sample scenario configuration file
+is provided here:
+https://github.com/rwcarlsen/cloudlus/blob/master/example/optim/scenario.json.
+
+Note that the C-style comments are not part of the file format itself (nor ar
+they valid JSON) and are used only for documentation purposes here.  Data
+types in ``<type>`` form are placeholders for fundamental data types (e.g.
+int, string, etc.).  ``<int>`` should be replaced with e.g. ``42``,
+``<string>`` should be replaced with e.g. ``"42"``, etc.  And don't forget to
+be careful about (not) using commas appropriately for JSON.
 
 ```c++
 {
