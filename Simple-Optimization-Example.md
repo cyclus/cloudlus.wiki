@@ -81,7 +81,7 @@ Running the Optimization
 --------------------------
 
 Assuming you have downloaded the sample [Cyclus input
-file](https://github.com/rwcarlsen/cloudlus/blob/master/example/optim/cyclus-tmpl.json)
+file](https://github.com/rwcarlsen/cloudlus/blob/master/example/optim/cyclus-tmpl.xml)
 and [scenario configuration
 file](https://github.com/rwcarlsen/cloudlus/blob/master/example/optim/scenario.json)
 (or created/modified your own) do the following inside the same directory as
